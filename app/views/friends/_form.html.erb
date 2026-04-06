@@ -1,0 +1,43 @@
+<%= form_with(model: friend) do |form| %>
+
+  <% if friend.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(friend.errors.count, "error") %> prohibited this friend from being saved:</h4>
+      <ul>
+        <% friend.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :firstname, class: "form-label" %>
+    <%= form.text_field :first_name, class: "form-control",placeholder:"Enter Fisrt Name" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :lastname, "Last Name", class: "form-label" %>
+    <%= form.text_field :last_name, class: "form-control",placeholder:"Enter Last Name" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :email, "Email.", class: "form-label" %>
+    <%= form.email_field :email, class: "form-control",placeholder:"Enter Email Address" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :phone, "Phone no.", class: "form-label" %>
+    <%= form.text_field :phone, class: "form-control",placeholder:"Enter Phone no." %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :twitter, "Twitter", class: "form-label" %>
+    <%= form.text_field :twitter, class: "form-control",placeholder:"Enter Twitter Account" %>
+  </div>
+
+  <div>
+    <%= form.submit "Save Friend", class: "btn btn-secondary" %>
+  </div>
+
+<% end %>
