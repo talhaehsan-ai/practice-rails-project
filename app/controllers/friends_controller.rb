@@ -1,7 +1,9 @@
 class FriendsController < ApplicationController
   before_action :set_friend, only: [ :show, :edit, :update, :destroy ]
-  before_action :authenticate_user!, except: [:index, :show]
-  before_action :correct_user, only: [:edit, :update, :destroy]
+  before_action :authenticate_user!
+
+  load_and_authorize_resource
+
   def index
     @friends = Friend.all
   end
@@ -10,11 +12,7 @@ class FriendsController < ApplicationController
   end
 
   def new
-    #@friend = Friend.new
     @friend = current_user.friends.build
-  end
-
-  def edit
   end
 
   def create
@@ -27,6 +25,9 @@ class FriendsController < ApplicationController
     end
   end
 
+  def edit
+  end
+
   def update
     if @friend.update(friend_params)
       redirect_to @friend, notice: "Friend was successfully updated."
@@ -37,19 +38,8 @@ class FriendsController < ApplicationController
 
   def destroy
     @friend.destroy
-    redirect_to friends_path, notice: "Friend was successfully destroyed."
+    redirect_to friends_path, notice: "Friend deleted."
   end
-
-  def correct_user
-    @friend=current_user.friends.find_by(id: params[:id])
-    redirect_to friends_path, notice: "Not authorized to edit this friend" if @friend.nil?
-  end
-
-
-
-
-
-
 
   private
 
