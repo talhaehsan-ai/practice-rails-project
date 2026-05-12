@@ -8,7 +8,7 @@ gem "importmap-rails"
 gem "turbo-rails"
 gem "stimulus-rails"
 gem "jbuilder"
-gem "devise", "~> 5.0", ">= 5.0.3"
+gem "devise", "~> 5.0"
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 gem "cancancan"
 gem "solid_cache"
